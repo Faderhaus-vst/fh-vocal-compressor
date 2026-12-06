@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c3242"/>
+      <stop offset="1" stop-color="#101219"/>
+    </linearGradient>
+    <linearGradient id="curve" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#b8306f"/>
+      <stop offset="0.55" stop-color="#ff6fae"/>
+      <stop offset="1" stop-color="#ffc2dc"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="132" cy="128" r="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff6fae" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#ff6fae" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="9" y="9" width="238" height="238" rx="55" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="2"/>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#glow)"/>
+
+  <g transform="translate(0 -14)">
+  <!-- Raster -->
+  <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="2">
+    <line x1="48" y1="88" x2="208" y2="88"/>
+    <line x1="48" y1="128" x2="208" y2="128"/>
+    <line x1="48" y1="168" x2="208" y2="168"/>
+  </g>
+
+  <!-- 1:1 (ohne Kompression) -->
+  <line x1="48" y1="208" x2="208" y2="48" stroke="#ffffff" stroke-opacity="0.22" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+
+  <!-- Gain Reduction: Abstand zwischen 1:1 und Kennlinie -->
+  <rect x="181" y="76" width="6" height="28" rx="3" fill="#ff6fae" opacity="0.45"/>
+  <path d="M176 98 L184 108 L192 98" fill="none" stroke="#ff6fae" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Kennlinie mit weichem Knie -->
+  <path d="M48 208 L112 144 Q128 128 146 122 L208 101" fill="none" stroke="#ff6fae" stroke-opacity="0.25" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 208 L112 144 Q128 128 146 122 L208 101" fill="none" stroke="url(#curve)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Threshold -->
+  <circle cx="126" cy="131" r="9" fill="#101219" stroke="#ffc2dc" stroke-width="4"/>
+  </g>
+</svg>
